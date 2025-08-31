@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Exchange - Live Rates</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">💱</span>
+                <h1>Currency Exchange</h1>
+            </div>
+            <p class="subtitle">Real-time currency conversion with live exchange rates</p>
+        </header>
+
+        <div class="converter-card">
+            <div class="card-header">
+                <h2>Convert Currency</h2>
+                <p class="last-updated" id="lastUpdated">Loading exchange rates...</p>
+            </div>
+
+            <form class="converter-form" id="converterForm">
+                <div class="input-group">
+                    <label for="amount">Amount</label>
+                    <input type="number" id="amount" placeholder="Enter amount" value="1" min="0" step="0.01">
+                </div>
+
+                <div class="currency-selection">
+                    <div class="currency-group">
+                        <label for="fromCurrency">From</label>
+                        <select id="fromCurrency" class="currency-select">
+                            <option value="USD">🇺🇸 USD - US Dollar</option>
+                            <option value="EUR">🇪🇺 EUR - Euro</option>
+                            <option value="GBP">🇬🇧 GBP - British Pound</option>
+                            <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                            <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                            <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                            <option value="CHF">🇨🇭 CHF - Swiss Franc</option>
+                            <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+                            <option value="INR">🇮🇳 INR - Indian Rupee</option>
+                            <option value="KRW">🇰🇷 KRW - South Korean Won</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="swap-btn" id="swapBtn" title="Swap currencies">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 3L4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/>
+                        </svg>
+                    </button>
+
+                    <div class="currency-group">
+                        <label for="toCurrency">To</label>
+                        <select id="toCurrency" class="currency-select">
+                            <option value="USD">🇺🇸 USD - US Dollar</option>
+                            <option value="EUR" selected>🇪🇺 EUR - Euro</option>
+                            <option value="GBP">🇬🇧 GBP - British Pound</option>
+                            <option value="JPY">🇯🇵 JPY - Japanese Yen</option>
+                            <option value="AUD">🇦🇺 AUD - Australian Dollar</option>
+                            <option value="CAD">🇨🇦 CAD - Canadian Dollar</option>
+                            <option value="CHF">🇨🇭 CHF - Swiss Franc</option>
+                            <option value="CNY">🇨🇳 CNY - Chinese Yuan</option>
+                            <option value="INR">🇮🇳 INR - Indian Rupee</option>
+                            <option value="KRW">🇰🇷 KRW - South Korean Won</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <div class="result-card">
+                        <p class="result-label">Converted Amount</p>
+                        <div class="result-amount" id="resultAmount">0.00</div>
+                        <div class="exchange-rate" id="exchangeRate">1 USD = 0.85 EUR</div>
+                    </div>
+                </div>
+
+                <button type="button" class="refresh-btn" id="refreshBtn">
+                    <svg class="refresh-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8"/>
+                        <path d="M21 3v5h-5"/>
+                        <path d="M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16"/>
+                        <path d="M3 21v-5h5"/>
+                    </svg>
+                    Refresh Rates
+                </button>
+            </form>
+        </div>
+
+        <div class="popular-pairs">
+            <h3>Popular Exchange Rates</h3>
+            <div class="pairs-grid" id="popularPairs"></div>
+        </div>
+    </div>
+
+    <div class="bg-effect"></div>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
